@@ -120,9 +120,22 @@ class IES(object):
     def get_daily_load(self):
         pass
 
-    def daily_cost(self,load_arr,solar_arr,ele_Bat2Cell_arr,ele_Bat2Grid_arr,
-                   VGT_arr, VBoiler_arr, Q_abschiller_arr,Pele_chiller_arr):
+    def daily_operation(self,load_arr,solar_arr,E_tank_ini,E_batter_ini,
+                        ele_Bat2Cell_arr,ele_Bat2Grid_arr,VGT_arr,
+                        VBoiler_arr, Q_abschiller_arr,Pele_chiller_arr):
+        E_tank_arr = 24*[0]
+        E_batter_arr = 24*[0]
         for i,load in enumerate(load_arr):
+            if i == 0:
+                E_tank_last = E_tank_ini
+                E_batter_last = E_batter_ini
+            else:
+                E_tank_last = E_tank_arr[i-1]
+                E_batter_last = E_batter_arr[i-1]
+            solar_irdation = solar_arr[i]
+
+
+
 
 
 
